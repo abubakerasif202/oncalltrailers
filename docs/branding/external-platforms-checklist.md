@@ -1,21 +1,22 @@
 # On Call Trailers: external branding checklist
 
 The website now uses the official blue and silver circular logo. The platforms below are outside this repository and
-were **not** updated: no account access was used. Each row lists the file to upload and the size that platform expects.
+were **not** updated: no account access was used. Use the black-square logo for profile photos: the transparent
+logo's white outer ring disappears on white backgrounds. Each row lists the file to upload and the size that platform expects.
 All files are in `public/brand/` and are also served from `https://www.oncalltrailers.com.au/brand/` once deployed.
 
 | Platform | What to update | File to upload | Size |
 | --- | --- | --- | --- |
-| Google Business Profile (also shown on Google Maps) | Logo | `oncall-trailers-logo.png` | 1024 × 1024 (min 250 × 250) |
+| Google Business Profile (also shown on Google Maps) | Logo | `oncall-trailers-logo-on-black.png` | 1200 × 1200 (min 250 × 250) |
 | Google Business Profile | Cover photo | `oncall-trailers-social.jpg` | 1200 × 630 (Google crops to 16:9) |
-| Local Trailer Hire listings (cage and motorcycle trailers) | Owner / business logo | `oncall-trailers-logo.png` | 1024 × 1024 |
-| Lockii (if a business logo is shown on the booking page) | Business logo | `oncall-trailers-logo.png` | 1024 × 1024 |
-| Instagram @oncalltrailers_ | Profile photo (shown as a circle) | `oncall-trailers-logo.png` | 1024 × 1024 (min 320 × 320) |
-| Facebook page | Profile picture | `oncall-trailers-logo.png` | 1024 × 1024 |
+| Local Trailer Hire listings (cage and motorcycle trailers) | Owner / business logo | `oncall-trailers-logo-on-black.png` | 1200 × 1200 |
+| Lockii (if a business logo is shown on the booking page) | Business logo | `oncall-trailers-logo-on-black.png` | 1200 × 1200 |
+| Instagram @oncalltrailers_ | Profile photo (shown as a circle) | `oncall-trailers-logo-on-black.png` | 1200 × 1200 (min 320 × 320) |
+| Facebook page | Profile picture | `oncall-trailers-logo-on-black.png` | 1200 × 1200 |
 | Facebook page | Cover photo | `oncall-trailers-social.jpg` | 1200 × 630 |
-| WhatsApp Business | Profile photo | `oncall-trailers-logo.png` | 1024 × 1024 (min 640 × 640) |
+| WhatsApp Business | Profile photo | `oncall-trailers-logo-on-black.png` | 1200 × 1200 (min 640 × 640) |
 | Email signature | Logo | `favicon-192x192.png` or `oncall-trailers-logo.png` | Display at 64–96 px wide |
-| Business directories (Yellow Pages, True Local, etc.) | Logo | `oncall-trailers-logo.png` | 1024 × 1024 |
+| Business directories (Yellow Pages, True Local, etc.) | Logo | `oncall-trailers-logo-on-black.png` | 1200 × 1200 |
 
 ## After the site is deployed
 
@@ -30,12 +31,19 @@ All files are in `public/brand/` and are also served from `https://www.oncalltra
 The website has no splash or loading screen, checkout, invoice, receipt or email templates; booking and payment run on
 Local Trailer Hire and Lockii. Their branding is managed in those platforms (see the table above).
 
+## Known remaining old branding
+
+The trailer photographs and renders in `public/images/trailers/` and `src/assets/hero-harbour.webp` show the previous
+"ON CALL TRAILERS" decal on the trailer sides. That decal is part of the photos, so it can only change with new photos
+or re-rendered images (and new decals on the trailers themselves).
+
 ## Brand assets
 
 | File | Size | Use |
 | --- | --- | --- |
 | `oncall-trailers-original.jpg` | 1254 × 1254 | Master artwork, unchanged |
 | `oncall-trailers-logo.png` / `.webp` | 1024 × 1024 | Full logo, transparent outside the ring |
+| `oncall-trailers-logo-on-black.png` | 1200 × 1200 | Profile uploads: logo on carbon black, so the white ring stays visible on white pages |
 | `oncall-trailers-icon.png` | 512 × 512 | Square icon, transparent |
 | `oncall-trailers-social.jpg` | 1200 × 630 | Open Graph and Twitter/X card |
 | `apple-touch-icon.png` | 180 × 180 | iOS home screen (black background) |
