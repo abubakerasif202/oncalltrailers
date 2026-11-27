@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { brand } from '@/data/brand';
 import { site } from '@/data/site';
 
 /** Per-page metadata with its own canonical, Open Graph title and url (children do not inherit the root og:url). */
@@ -25,8 +26,8 @@ export function pageMetadata({
       siteName: site.name,
       locale: 'en_AU',
       type: 'website',
-      images: [{ url: '/og.jpg', width: 1200, height: 630, alt: `${site.name} galvanised cage trailer in front of the Sydney skyline` }],
+      images: [brand.social],
     },
-    twitter: { card: 'summary_large_image', title: fullTitle, description },
+    twitter: { card: 'summary_large_image', title: fullTitle, description, images: [brand.social] },
   };
 }

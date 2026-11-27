@@ -8,6 +8,7 @@ import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
 import { JsonLd } from '@/components/JsonLd';
 import { StickyBook } from '@/components/StickyBook';
+import { brand, brandLogoUrl } from '@/data/brand';
 import { allowIndexing, site } from '@/data/site';
 import './globals.css';
 
@@ -50,14 +51,24 @@ export const metadata: Metadata = {
     siteName: site.name,
     locale: 'en_AU',
     type: 'website',
-    images: [{ url: '/og.jpg', width: 1200, height: 630, alt: `${site.name} galvanised cage trailer in front of the Sydney skyline` }],
+    images: [brand.social],
   },
-  twitter: { card: 'summary_large_image' },
+  twitter: { card: 'summary_large_image', images: [brand.social] },
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: '16x16 32x32 48x48' },
+      { url: '/brand/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/brand/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
+      { url: '/brand/favicon-192x192.png', sizes: '192x192', type: 'image/png' },
+    ],
+    apple: [{ url: '/brand/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
+  },
+  manifest: '/manifest.webmanifest',
   robots: allowIndexing ? undefined : { index: false, follow: false },
 };
 
 export const viewport: Viewport = {
-  themeColor: '#071322',
+  themeColor: brand.themeColor,
   colorScheme: 'dark',
 };
 
@@ -79,7 +90,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             name: site.name,
             description,
             url: site.url,
-            image: `${site.url}/logo.png`,
+            '@id': `${site.url}/#business`,
+            logo: brandLogoUrl,
+            image: [brandLogoUrl, `${site.url}${brand.social.url}`],
             areaServed: site.region,
             ...(site.phone ? { telephone: site.phone } : {}),
             ...(site.abn ? { taxID: site.abn } : {}),

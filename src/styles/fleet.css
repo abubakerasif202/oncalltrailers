@@ -8,12 +8,12 @@
 .fleet-card-wrap { display: grid; min-width: 0; }
 .fleet-card { position: relative; isolation: isolate; display: flex; flex-direction: column; overflow: hidden; background: linear-gradient(165deg, var(--color-paper-3), var(--color-paper-2) 58%, var(--color-paper)); box-shadow: var(--shadow-card), inset 0 0 0 1px var(--color-rule-2); transition: box-shadow var(--dur-long) var(--ease-out); }
 .fleet-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 2px; z-index: 3; background: linear-gradient(90deg, transparent, var(--color-accent), var(--color-cyan), transparent); }
-.fleet-card:hover { box-shadow: 0 36px 64px -28px oklch(6% 0.05 258 / 0.95), 0 0 0 1px var(--color-accent), inset 0 0 0 1px var(--color-rule-2); }
+.fleet-card:hover { box-shadow: 0 36px 64px -28px rgb(5 6 8 / 95%), 0 0 0 1px var(--color-accent), inset 0 0 0 1px var(--color-rule-2); }
 .fleet-card:focus-within { outline: 2px solid var(--color-focus); outline-offset: 3px; }
 .fleet-card__art { position: relative; aspect-ratio: 5 / 4; display: grid; place-items: center; padding: var(--space-xl) var(--space-lg) var(--space-md); overflow: hidden; background: radial-gradient(ellipse at 50% 76%, color-mix(in oklab, var(--color-accent) 26%, transparent), transparent 64%); }
 .fleet-card__number { position: absolute; top: var(--space-md); left: var(--space-lg); z-index: 2; font-family: var(--font-display); font-weight: 800; font-size: clamp(3rem, 5vw, 4.5rem); line-height: 1; color: transparent; -webkit-text-stroke: 1px var(--color-rule-2); pointer-events: none; }
 .fleet-card__img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: contain; transform: translate3d(calc(var(--px, 0) * 12px), calc(var(--py, 0) * 7px), 0); transition: transform var(--dur-long) var(--ease-out); will-change: transform; }
-.fleet-card__shadow { position: absolute; z-index: 0; left: 20%; right: 20%; bottom: 13%; height: 6%; border-radius: 50%; background: radial-gradient(ellipse at center, oklch(4% 0.03 258 / 0.8), transparent 70%); filter: blur(5px); transform: translate3d(calc(var(--px, 0) * -9px), 0, 0); transition: transform var(--dur-long) var(--ease-out); }
+.fleet-card__shadow { position: absolute; z-index: 0; left: 20%; right: 20%; bottom: 13%; height: 6%; border-radius: 50%; background: radial-gradient(ellipse at center, rgb(3 4 5 / 80%), transparent 70%); filter: blur(5px); transform: translate3d(calc(var(--px, 0) * -9px), 0, 0); transition: transform var(--dur-long) var(--ease-out); }
 .fleet-card__art::after { content: ""; position: absolute; inset: -10% -70%; z-index: 2; pointer-events: none; mix-blend-mode: screen; background: linear-gradient(105deg, transparent 43%, color-mix(in oklab, white 15%, transparent) 50%, transparent 57%); translate: -60% 0; }
 @media (prefers-reduced-motion: no-preference) {
   .fleet-card__img { animation: fleet-float 7s ease-in-out infinite; }
@@ -108,7 +108,7 @@ html[data-motion="off"] .fleet-card__art::after { display: none; }
 .gallery--showroom .gallery__thumb { width: 100%; min-height: 44px; }
 .gallery--showroom .gallery__thumb img { object-fit: contain; background: var(--color-paper-2); }
 
-.lightbox__overlay { position: fixed; inset: 0; z-index: 1000; background: oklch(8% 0.035 258 / 0.94); }
+.lightbox__overlay { position: fixed; inset: 0; z-index: 1000; background: rgb(5 6 8 / 94%); }
 .lightbox { position: fixed; inset: 0; z-index: 1001; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
 .lightbox:focus { outline: none; }
 .lightbox__scroller { display: flex; overflow: auto; min-height: 0; padding: var(--space-md); }

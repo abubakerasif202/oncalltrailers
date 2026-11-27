@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import logo from '@/assets/logo-mark.webp';
+import logo from '@/assets/brand-logo-footer.webp';
 import { telHref } from '@/data/booking';
 import { POLICY_LINKS } from '@/data/listing';
 import { navItems, site } from '@/data/site';
@@ -15,7 +15,7 @@ export function Footer() {
         <div className="site-footer__grid">
           <div>
             <Link href="/" className="brand">
-              <Image src={logo} alt="" width={56} height={56} loading="lazy" />
+              <Image src={logo} alt="" width={128} height={128} loading="lazy" className="brand__logo--footer" />
               <span className="brand__text">
                 <span className="brand__name">{site.name}</span>
               </span>

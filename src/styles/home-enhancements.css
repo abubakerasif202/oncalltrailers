@@ -4,7 +4,7 @@
 .trust-strip__grid > :first-child { border: 0; padding-inline-start: 0; }
 .trust-strip strong { font-family: var(--font-display); font-size: clamp(1rem, 1.2vw, 1.25rem); color: var(--color-ink); line-height: 1.2; }
 .trust-strip strong > span, .trust-strip__grid > * > span, .trust-strip__grid > * > a { font-size: .75rem; color: var(--color-muted); }
-.trust-strip .trust-strip__stars { color: #c6ed73; letter-spacing: .16em; }
+.trust-strip .trust-strip__stars { color: var(--color-accent-2); letter-spacing: .16em; }
 .trust-strip__label { text-transform: uppercase; letter-spacing: .12em; }
 .trust-strip__rating { text-decoration: none; }
 .trust-strip__rating strong { font-size: 1.7rem; }

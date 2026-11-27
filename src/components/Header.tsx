@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { Dialog } from 'radix-ui';
 import { AnimatedDialogContent } from './AnimatedDialogContent';
-import logo from '@/assets/logo-mark.webp';
+import logo from '@/assets/brand-logo-header.webp';
 import { telHref } from '@/data/booking';
 import { navItems, site } from '@/data/site';
 import { ContextualBookingLink } from './ContextualBookingLink';

@@ -31,7 +31,9 @@
 .site-header[data-scrolled="true"], .site-header[data-open="true"] { background: color-mix(in oklab, var(--color-paper) 94%, transparent); border-bottom-color: var(--color-rule); }
 .site-header__bar { display: flex; align-items: center; gap: var(--space-lg); height: 76px; }
 .brand { display: flex; align-items: center; gap: var(--space-sm); margin-right: auto; text-decoration: none; }
-.brand img { width: 48px; height: 48px; object-fit: contain; }
+.brand img { width: 52px; height: 52px; object-fit: contain; filter: drop-shadow(0 0 10px rgb(0 156 252 / 28%)); }
+.brand img.brand__logo--footer { width: 128px; height: 128px; }
+@media (max-width: 40rem) { .brand img { width: 44px; height: 44px; } .brand img.brand__logo--footer { width: 112px; height: 112px; } }
 .brand__text { display: grid; line-height: 1; }
 .brand__name { font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; letter-spacing: 0; }
 .brand__tag { font-size: var(--text-xs); color: var(--color-muted); margin-top: var(--space-2xs); }
