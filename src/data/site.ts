@@ -15,7 +15,7 @@ export interface SiteInfo {
 export const site: SiteInfo = {
   name: 'On Call Trailers',
   tagline: 'Ready when you are',
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.oncalltrailers.com.au',
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://oncalltrailers.com.au',
   region: 'Sydney, NSW',
   phone: '+61 490 176 809',
   abn: '80 807 007 887',

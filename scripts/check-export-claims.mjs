@@ -88,9 +88,35 @@ export async function scanWidgetIsolation(root = path.resolve('out')) {
   return findings;
 }
 
+/** The production host: Vercel's primary domain and the Search Console property. www 308s to it. */
+export const canonicalOrigin = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://oncalltrailers.com.au').replace(/\/$/, '');
+
+/**
+ * Host consistency: no exported page, sitemap or bundle may name the www host, and every indexable
+ * page (not noindex, not a 404) needs its own canonical on the production host. Returns [{ file, rule, match }].
+ */
+export async function scanHosts(root = path.resolve('out')) {
+  const findings = [];
+  for await (const file of exportedFiles(root)) {
+    const rel = path.relative(root, file);
+    const content = await readFile(file, 'utf8');
+    const rules = new Map();
+    const www = content.match(/https?:\/\/www\.oncalltrailers\.com\.au[^"'<\s]*/i);
+    if (www) rules.set('non-canonical host', www[0]);
+    const isPage = file.endsWith('.html') && !/^(404|_not-found)\.html$/.test(path.basename(file));
+    if (isPage && !/<meta name="robots" content="[^"]*noindex/i.test(content)) {
+      const canonical = content.match(/<link rel="canonical" href="([^"]*)"/i)?.[1];
+      if (!canonical) rules.set('missing apex canonical', '(none)');
+      else if (canonical !== canonicalOrigin && !canonical.startsWith(`${canonicalOrigin}/`)) rules.set('non-canonical host', canonical);
+    }
+    for (const [rule, match] of rules) findings.push({ file: rel, rule, match });
+  }
+  return findings;
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   const widgetBuild = ['preview', 'live'].includes(process.env.NEXT_PUBLIC_LOCKII_MODE ?? '');
-  const findings = [...(await scanExport()), ...(widgetBuild ? [] : await scanWidgetIsolation())];
+  const findings = [...(await scanExport()), ...(await scanHosts()), ...(widgetBuild ? [] : await scanWidgetIsolation())];
   if (findings.length) {
     console.error(findings.map((f) => `${f.file}: ${f.rule} -> "${f.match}"`).join('\n'));
     process.exit(1);
