@@ -3,7 +3,7 @@
 The website now uses the official blue and silver circular logo. The platforms below are outside this repository and
 were **not** updated: no account access was used. Use the black-square logo for profile photos: the transparent
 logo's white outer ring disappears on white backgrounds. Each row lists the file to upload and the size that platform expects.
-All files are in `public/brand/` and are also served from `https://www.oncalltrailers.com.au/brand/` once deployed.
+All files are in `public/brand/` and are also served from `https://oncalltrailers.com.au/brand/` once deployed.
 
 | Platform | What to update | File to upload | Size |
 | --- | --- | --- | --- |
@@ -21,7 +21,7 @@ All files are in `public/brand/` and are also served from `https://www.oncalltra
 ## After the site is deployed
 
 - Refresh link previews: Facebook Sharing Debugger (`https://developers.facebook.com/tools/debug/`) and LinkedIn Post
-  Inspector, using `https://www.oncalltrailers.com.au/`. The social image uses a new file name, so previews pick it up
+  Inspector, using `https://oncalltrailers.com.au/`. The social image uses a new file name, so previews pick it up
   once re-scraped.
 - Google Search Console: request indexing of the home page so the new logo in the structured data is re-read.
 - Old URLs `/logo.png`, `/og.jpg` and `/favicon.ico` now serve the new artwork, so older links show the new brand.

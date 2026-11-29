@@ -17,7 +17,7 @@ Checks: `npm run typecheck`, `npm run lint`, `npm run test`. After `npm run buil
 
 | Variable | Purpose |
 | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Public site URL, used for canonical links, sitemap and structured data. Defaults to `https://www.oncalltrailers.com.au`. |
+| `NEXT_PUBLIC_SITE_URL` | Public site URL, used for canonical links, sitemap and structured data. Defaults to `https://oncalltrailers.com.au` (the Vercel primary domain; `www` 308s to it). `npm run check:claims` fails the export if any page names `www` or lacks its own canonical. |
 
 | `NEXT_PUBLIC_ALLOW_INDEXING` | The site is indexable by default, matching the live `public/robots.txt`. Set to `false` to serve `noindex` metadata. |
 

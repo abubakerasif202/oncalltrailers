@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import harbour from '@/assets/hero-harbour.webp';
@@ -16,6 +17,9 @@ import { benefits, faqs, homeSteps, preChecks } from '@/data/content';
 import { pickupHours } from '@/data/listing';
 import { getLockiiMode } from '@/data/lockii';
 import { site } from '@/data/site';
+
+/** The homepage needs its own canonical: the root layout deliberately sets none, so children don't inherit it. */
+export const metadata: Metadata = { alternates: { canonical: '/' } };
 
 export default function HomePage() {
   const tel = telHref(site.phone);

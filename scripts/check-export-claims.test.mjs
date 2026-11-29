@@ -3,7 +3,7 @@ import { mkdtemp, mkdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { scanExport, scanWidgetIsolation } from './check-export-claims.mjs';
+import { scanExport, scanHosts, scanWidgetIsolation } from './check-export-claims.mjs';
 
 async function site(pages) {
   const root = await mkdtemp(path.join(tmpdir(), 'claims-'));
@@ -45,5 +45,28 @@ test('widget isolation flags provider traces in pages and bundles but not clean 
     const files = (await scanWidgetIsolation(dirty)).map((f) => f.file.replaceAll('\\', '/')).sort();
     assert.deepEqual(files, ['_next/static/chunk.js', 'x/index.html']);
     assert.deepEqual(await scanWidgetIsolation(clean), []);
+  } finally { await rm(dirty, { recursive: true }); await rm(clean, { recursive: true }); }
+});
+
+// GSC property and Vercel primary domain are the apex host; www 308s to it. Canonicals, og:url,
+// JSON-LD and the sitemap must name the apex host, and every indexable page needs its own canonical.
+test('host check flags www URLs and indexable pages without an apex canonical', async () => {
+  const dirty = await site({
+    'index.html': '<title>Home</title><meta property="og:url" content="https://oncalltrailers.com.au">',
+    'faq.html': '<link rel="canonical" href="https://www.oncalltrailers.com.au/faq"/>',
+    'sitemap.xml': '<urlset><url><loc>https://www.oncalltrailers.com.au</loc></url></urlset>',
+  });
+  const clean = await site({
+    'index.html': '<link rel="canonical" href="https://oncalltrailers.com.au"/>',
+    'faq.html': '<link rel="canonical" href="https://oncalltrailers.com.au/faq"/>',
+    'book.html': '<meta name="robots" content="noindex, nofollow"/>',
+    '404.html': '<title>Not found</title>',
+    '_not-found.html': '<title>Not found</title>',
+    'sitemap.xml': '<urlset><url><loc>https://oncalltrailers.com.au/faq</loc></url></urlset>',
+  });
+  try {
+    const found = (await scanHosts(dirty)).map((f) => `${f.file.replaceAll('\\', '/')}:${f.rule}`).sort();
+    assert.deepEqual(found, ['faq.html:non-canonical host', 'index.html:missing apex canonical', 'sitemap.xml:non-canonical host']);
+    assert.deepEqual(await scanHosts(clean), []);
   } finally { await rm(dirty, { recursive: true }); await rm(clean, { recursive: true }); }
 });
