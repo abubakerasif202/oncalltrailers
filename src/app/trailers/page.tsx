@@ -8,7 +8,7 @@ import { pageMetadata } from '@/data/seo';
 export const metadata: Metadata = pageMetadata({
   title: 'Trailer hire Sydney: cage, motorcycle and car trailers',
   description:
-    'Trailer hire in Sydney: the 12x6 cage box trailer is $83.86 per day and the Motorcycle x3 trailer is $38.34 per day for a short hire. Enquire about the car trailer.',
+    'Trailer hire in Sydney: 12x6 cage box trailer $83.86, motorcycle trailer $38.34 and 16x6.6 car trailer $107.82 per day for a short hire. Pickup in Haberfield.',
   path: '/trailers',
 });
 

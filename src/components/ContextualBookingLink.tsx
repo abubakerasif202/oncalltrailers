@@ -13,9 +13,9 @@ interface ContextualBookingLinkProps {
 }
 
 /**
- * The header, drawer and sticky bar booking button. It follows the trailer being viewed: the motorcycle page opens the
- * motorcycle listing, the car page offers an enquiry (the car trailer has no verified booking route), and everywhere
- * else it opens the default listing.
+ * The header, drawer and sticky bar booking button. It follows the trailer being viewed: each trailer page opens that
+ * trailer's own listing (or an enquiry, for a trailer with no verified booking route), and everywhere else it opens
+ * the default listing.
  */
 export function ContextualBookingLink({ className = 'btn btn--primary', short, tabIndex }: ContextualBookingLinkProps) {
   const pathname = usePathname();

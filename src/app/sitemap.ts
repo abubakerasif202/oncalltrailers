@@ -9,6 +9,7 @@ const routes = [
   '',
   '/trailers',
   ...fleet.filter((trailer) => trailer.verified).map((trailer) => `/trailers/${trailer.slug}`),
+  '/trailer-hire-inner-west',
   '/how-it-works',
   '/faq',
   '/contact',

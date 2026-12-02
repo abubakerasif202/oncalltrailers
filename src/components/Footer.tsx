@@ -58,7 +58,9 @@ export function Footer() {
                   </a>
                 </li>
               ) : null}
-              <li>{site.pickupSuburb ?? site.region}</li>
+              <li>
+                {site.pickupSuburb ? <Link href="/trailer-hire-inner-west">{site.pickupSuburb}</Link> : site.region}
+              </li>
               <li>5:00 AM – 11:30 PM, every day</li>
               <li>
                 <Link href="/contact">Contact details</Link>

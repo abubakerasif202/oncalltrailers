@@ -5,9 +5,10 @@ import { bySlug, fleet, relatedTo } from '@/data/fleet';
 import { imageUrl, largestUrl, srcSetOf } from '@/data/fleetImages';
 import { rates as cageRates } from '@/data/listing';
 import { MOTORCYCLE_LISTING_URL, motorcycleRates } from '@/data/motorcycleListing';
+import { CAR_LISTING_URL, carRates } from '@/data/carListing';
 
 /** The only hire rates the owner has published, per the listing pages. */
-const APPROVED = new Set([83.86, 77.87, 71.88, 38.34, 35.94, 33.54]);
+const APPROVED = new Set([83.86, 77.87, 71.88, 38.34, 35.94, 33.54, 107.82, 101.83, 95.84]);
 
 describe('fleet data', () => {
   it('has the three trailers in order, with unique slugs', () => {
@@ -23,10 +24,11 @@ describe('fleet data', () => {
     }
     expect(cageRates.map((r) => r.perDay)).toEqual([83.86, 77.87, 71.88]);
     expect(motorcycleRates.map((r) => r.perDay)).toEqual([38.34, 35.94, 33.54]);
+    expect(carRates.map((r) => r.perDay)).toEqual([107.82, 101.83, 95.84]);
   });
 
   it('books each listed trailer on its own Local Trailer Hire listing, over https', () => {
-    for (const slug of ['tandem-cage-trailer', 'motorcycle-trailer'] as const) {
+    for (const slug of ['tandem-cage-trailer', 'motorcycle-trailer', 'car-trailer'] as const) {
       const booking = bySlug(slug)!.booking;
       expect(booking.kind).toBe('listing');
       if (booking.kind === 'listing') {
@@ -38,19 +40,16 @@ describe('fleet data', () => {
     }
     const moto = bySlug('motorcycle-trailer')!.booking;
     expect(moto.kind === 'listing' && moto.url).toBe(MOTORCYCLE_LISTING_URL);
+    const car = bySlug('car-trailer')!.booking;
+    expect(car.kind === 'listing' && car.url).toBe(CAR_LISTING_URL);
   });
 
-  it('gives the car trailer no rate, specification, listing URL or index entry', () => {
-    const car = bySlug('car-trailer')!;
-    expect(car.booking).toEqual({ kind: 'enquiry' });
-    expect(car.rates).toBeNull();
-    expect(car.specs).toBeNull();
-    expect(car.keySpecs).toEqual([]);
-    expect(car.features).toEqual([]);
-    expect(car.verified).toBe(false);
-    expect(car.compare).toMatchObject({ size: null, payload: null, atm: null, rate: null });
-    // Nothing the owner has not confirmed may appear in its copy.
-    expect(JSON.stringify(car)).not.toMatch(/\$\d|\d\s?kg|localtrailerhire|lockii|\bATM \d/i);
+  it('publishes every trailer with its listing facts', () => {
+    for (const trailer of fleet) {
+      expect(trailer.verified, trailer.slug).toBe(true);
+      expect(trailer.specs, trailer.slug).not.toBeNull();
+      expect(trailer.compare.rate, trailer.slug).not.toBeNull();
+    }
   });
 
   it('shows card key specs that match the full specification table', () => {

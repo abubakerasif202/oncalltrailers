@@ -1,11 +1,12 @@
 import { expect, test, type Page } from '@playwright/test';
 
 const CAGE = 'https://www.localtrailerhire.com.au/l/12x6-tandem-cage-box-trailer-haberfield/68a2ad2c-53a0-4737-81db-ad3ed00ef2d8';
-const MOTORCYCLE = 'https://www.localtrailerhire.com.au/l/motorcycle-x3-trailer/6a9e5309-1800-49c5-9297-b0663d34ecf8';
+const CAR = 'https://www.localtrailerhire.com.au/l/2026-16x66-car-carrier-trailer-haberfield/6af149d6-c28e-4d93-9d47-8cb6cb5fd7ac';
+const MOTORCYCLE = 'https://www.localtrailerhire.com.au/l/motorcycle-x3-trailer-haberfield/6a9e5309-1800-49c5-9297-b0663d34ecf8';
 const PAGES = [
-  { path: '/trailers/tandem-cage-trailer', name: '12×6 Cage Box Trailer', title: 'Cage Trailer Hire Sydney | On Call Trailers' },
+  { path: '/trailers/tandem-cage-trailer', name: '12×6 Cage Box Trailer', title: 'Cage & Box Trailer Hire Sydney | On Call Trailers' },
   { path: '/trailers/motorcycle-trailer', name: 'Motorcycle x3 Trailer', title: 'Motorcycle Trailer Hire Sydney | On Call Trailers' },
-  { path: '/trailers/car-trailer', name: 'Car Trailer', title: 'Car Trailer Hire Sydney | On Call Trailers' },
+  { path: '/trailers/car-trailer', name: 'Car Carrier Trailer', title: 'Car Trailer Hire Sydney | On Call Trailers' },
 ] as const;
 
 // Neither the booking platform nor the widget provider is ever contacted by this suite.
@@ -37,30 +38,24 @@ test.describe('fleet cards', () => {
     await expect(cards.nth(1)).toContainText('Designed for transporting motorcycles securely.');
     await expect(cards.nth(1)).toContainText('570 kg');
     await expect(cards.nth(1)).toContainText('$38.34');
-    await expect(cards.nth(2)).toContainText('Car Trailer');
-    await expect(cards.nth(2)).toContainText('Designed for vehicle transport.');
-    // The car trailer has no confirmed rate or specification, so none is invented.
-    await expect(cards.nth(2)).toContainText('To be confirmed');
-    await expect(cards.nth(2)).toContainText('Hire rate confirmed on enquiry');
-    await expect(cards.nth(2)).not.toContainText(/\$\d/);
+    await expect(cards.nth(2)).toContainText('Car Carrier Trailer');
+    await expect(cards.nth(2)).toContainText('2,440 kg');
+    await expect(cards.nth(2)).toContainText('$107.82');
     // Each card has an Explore link to its own page.
     for (const [index, slug] of ['tandem-cage-trailer', 'motorcycle-trailer', 'car-trailer'].entries()) {
       await expect(cards.nth(index).locator(`a[href="/trailers/${slug}"]`)).toHaveCount(1);
     }
   });
 
-  test('Book Now goes to each trailer’s own listing; the car trailer only offers an enquiry', async ({ page }) => {
+  test('Book Now goes to each trailer’s own listing', async ({ page }) => {
     await page.goto('/');
     const cards = page.locator('#fleet .fleet-card');
-    for (const [index, href] of [CAGE, MOTORCYCLE].entries()) {
+    for (const [index, href] of [CAGE, MOTORCYCLE, CAR].entries()) {
       const link = cards.nth(index).locator('a[data-booking="external"]');
       await expect(link).toHaveAttribute('href', href);
       await expect(link).toHaveAttribute('target', '_blank');
       await expect(link).toHaveAttribute('rel', /noopener/);
     }
-    await expect(cards.nth(2).locator('a[data-booking="external"]')).toHaveCount(0);
-    await expect(cards.nth(2).locator('a[href*="localtrailerhire"]')).toHaveCount(0);
-    await expect(cards.nth(2).getByRole('link', { name: /Enquire/ })).toHaveAttribute('href', '/contact#enquire');
   });
 
   test('cards are keyboard reachable with a visible focus state, and every render loads', async ({ page }) => {
@@ -104,7 +99,7 @@ test.describe('fleet cards', () => {
 });
 
 test.describe('comparison', () => {
-  test('compares the trailers with confirmed facts and "To be confirmed" for the rest', async ({ page }) => {
+  test('compares the trailers with their confirmed listing facts', async ({ page }) => {
     await page.goto('/trailers');
     const rows = page.locator('.compare tbody tr');
     await expect(rows).toHaveCount(3);
@@ -112,9 +107,9 @@ test.describe('comparison', () => {
     await expect(rows.nth(0)).toContainText('2,000 kg');
     await expect(rows.nth(1)).toContainText('$38.34 total per day');
     await expect(rows.nth(1)).toContainText('750 kg');
-    await expect(rows.nth(2)).toContainText('Enquire first');
-    expect(await rows.nth(2).getByText('To be confirmed').count()).toBeGreaterThanOrEqual(4);
-    await expect(rows.nth(2)).not.toContainText(/\$\d|\d\s?kg/);
+    await expect(rows.nth(2)).toContainText('$107.82 total per day');
+    await expect(rows.nth(2)).toContainText('3,500 kg');
+    await expect(page.locator('.compare')).not.toContainText('To be confirmed');
   });
 });
 
@@ -162,7 +157,6 @@ test.describe('trailer pages', () => {
     await expect(rates).toContainText('$33.54');
     await expect(page.locator('.spec-table, table').first()).toContainText('570 kg');
     await expect(page.locator('.reviews__stats')).toHaveCount(0);
-    await expect(page.locator('main')).not.toContainText('Haberfield');
     await expect(page.locator('main')).not.toContainText('2,000 kg');
     await expect(page.locator('main a[data-booking="external"]').first()).toHaveAttribute('href', MOTORCYCLE);
     await expect(page.locator('.site-header a[data-booking="external"]').first()).toHaveAttribute('href', MOTORCYCLE);
@@ -171,18 +165,19 @@ test.describe('trailer pages', () => {
     expect(await page.locator('.trailer-hero img, .gallery img').evaluateAll((imgs) => imgs.map((i) => i.getAttribute('alt')).join(' '))).not.toMatch(/tandem|single axle|ramp/i);
   });
 
-  test('the car trailer cannot be booked through any listing URL, and stays out of search', async ({ page, request }) => {
+  test('the car trailer shows its own listing facts and rates, books on its listing, and is indexable', async ({ page, request }) => {
     await page.goto('/trailers/car-trailer');
-    await expect(page.locator('a[data-booking="external"]')).toHaveCount(0);
-    await expect(page.locator('a[href*="localtrailerhire.com.au/l/"]')).toHaveCount(0);
+    const rates = page.locator('.panel .rates');
+    await expect(rates).toContainText('$107.82');
+    await expect(rates).toContainText('$101.83');
+    await expect(rates).toContainText('$95.84');
+    await expect(page.locator('.spec-table, table').first()).toContainText('2,440 kg');
+    await expect(page.locator('main a[data-booking="external"]').first()).toHaveAttribute('href', CAR);
+    await expect(page.locator('.site-header a[data-booking="external"]').first()).toHaveAttribute('href', CAR);
     await expect(page.locator('.lockii-stage, lockii-checkout-button, script[src*="lockii"]')).toHaveCount(0);
-    await expect(page.locator('main a[href="/contact#enquire"]').first()).toBeVisible();
-    await expect(page.locator('.site-header a[href="/contact#enquire"]')).toHaveCount(1);
-    await expect(page.locator('.site-footer a[href="/contact#enquire"]')).toHaveCount(1);
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
-    await expect(page.locator('main')).not.toContainText(/\$\d/);
+    await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
     const sitemap = await (await request.get('/sitemap.xml')).text();
-    expect(sitemap).not.toContain('car-trailer');
+    expect(sitemap).toContain('/trailers/car-trailer');
     expect(sitemap).toContain('/trailers/motorcycle-trailer');
     expect(sitemap).toContain('/trailers/tandem-cage-trailer');
   });
@@ -199,8 +194,7 @@ test.describe('trailer pages', () => {
     await expect(page.locator('.site-header a[data-booking="external"]').first()).toHaveAttribute('href', MOTORCYCLE);
     await page.locator('main .related a[href="/trailers/car-trailer"]').click();
     await expect(page).toHaveURL(/car-trailer$/);
-    await expect(page.locator('.site-header a[href="/contact#enquire"]')).toHaveCount(1);
-    await expect(page.locator('.site-header a[data-booking="external"]')).toHaveCount(0);
+    await expect(page.locator('.site-header a[data-booking="external"]').first()).toHaveAttribute('href', CAR);
   });
 });
 

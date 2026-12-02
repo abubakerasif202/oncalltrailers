@@ -34,7 +34,7 @@ const body = localFont({
 });
 
 const description =
-  'Trailer hire in Sydney: galvanised cage box and motorcycle trailers to book online, and car trailer enquiries, from On Call Trailers.';
+  'Trailer hire in Sydney: a 2026 car carrier, a 12x6 tandem cage box trailer and a motorcycle trailer to book online. Self-service pickup in Haberfield, Inner West, 5 AM – 11:30 PM.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

@@ -10,7 +10,7 @@ export interface Faq {
 export const faqs: readonly Faq[] = [
   {
     q: 'Which trailers can I hire?',
-    a: 'The 12x6 cage box trailer and the Motorcycle x3 Trailer each have a listing on Local Trailer Hire. A car trailer is also planned: its size, rate and booking route are not confirmed yet, so please call or use the contact page to ask about it.',
+    a: 'Three trailers, each with its own listing on Local Trailer Hire: the 12x6 cage box trailer, the Motorcycle x3 Trailer and a 2026 16x6.6 car carrier trailer with an electric winch and tilt.',
   },
   {
     q: 'How do I book a trailer?',
@@ -39,7 +39,7 @@ export const faqs: readonly Faq[] = [
 ] as const;
 
 export const benefits = [
-  { title: 'Cage and motorcycle trailers', body: 'Book the 12x6 cage trailer or the Motorcycle x3 trailer. The car trailer is on enquiry.' },
+  { title: 'Cage, motorcycle and car trailers', body: 'Book the 12x6 cage trailer, the Motorcycle x3 trailer or the 16x6.6 car carrier.' },
   { title: 'Open 5 AM – 11:30 PM', body: 'Pick-up and return hours on the listing, Monday to Sunday.' },
   { title: 'Roadside assistance', body: 'Listed for the 12x6 cage trailer as provided by NRMA. Terms and cover levels apply.' },
   { title: '5.00 from 45 reviews', body: 'On the 12x6 listing at Local Trailer Hire.' },

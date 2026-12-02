@@ -30,6 +30,10 @@ export const approvedPrices = new Set([
   '38.34',
   '35.94',
   '33.54',
+  // 2026 16x6.6 Car Carrier Trailer listing, retrieved 2026-12-03 (src/data/carListing.ts)
+  '107.82',
+  '101.83',
+  '95.84',
 ]);
 
 /** Visible text, meta tags and JSON-LD of one HTML document (scripts other than JSON-LD are dropped). */

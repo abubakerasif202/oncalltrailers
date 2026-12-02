@@ -1,11 +1,12 @@
 // Facts below are taken from the owner's own page for this trailer on Local Trailer Hire (retrieved 2026-11-07).
-// Source: https://www.localtrailerhire.com.au/l/motorcycle-x3-trailer/6a9e5309-1800-49c5-9297-b0663d34ecf8
-// The listing does not state an axle count, brake type or pickup suburb, so none is published here. It shows
+// Source: https://www.localtrailerhire.com.au/l/motorcycle-x3-trailer-haberfield/6a9e5309-1800-49c5-9297-b0663d34ecf8
+// The listing title names Haberfield as the pickup suburb (re-checked 2026-12-03). It does not state an axle count or
+// brake type, so none is published here. It shows
 // "No reviews yet", so no reviews or ratings are shown for this trailer. Re-check against the source if anything changes.
 import { PLATFORM, type RateTier } from '@/data/listing';
 
 export const MOTORCYCLE_LISTING_NAME = 'Motorcycle x3 Trailer';
-export const MOTORCYCLE_LISTING_URL = `${PLATFORM}/l/motorcycle-x3-trailer/6a9e5309-1800-49c5-9297-b0663d34ecf8`;
+export const MOTORCYCLE_LISTING_URL = `${PLATFORM}/l/motorcycle-x3-trailer-haberfield/6a9e5309-1800-49c5-9297-b0663d34ecf8`;
 
 /** The listing's headline price is the short-hire total; the others apply only to longer hires. */
 export const motorcycleRates: readonly RateTier[] = [

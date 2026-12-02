@@ -5,7 +5,7 @@ import { pageMetadata } from '@/data/seo';
 
 const trailer = bySlug('car-trailer')!;
 
-// The car trailer has no verified listing, rate or specification, so it stays out of search until `verified` is set.
+// Indexing follows `verified` in src/data/fleet.ts, which is set from the owner's car carrier listing.
 export const metadata: Metadata = {
   ...pageMetadata({
     title: trailer.seo.title,
