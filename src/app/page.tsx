@@ -19,7 +19,10 @@ import { getLockiiMode } from '@/data/lockii';
 import { site } from '@/data/site';
 
 /** The homepage needs its own canonical: the root layout deliberately sets none, so children don't inherit it. */
-export const metadata: Metadata = { alternates: { canonical: '/' } };
+export const metadata: Metadata = {
+  title: { absolute: 'Trailer Hire Sydney | Car & Cage Trailers | On Call Trailers' },
+  alternates: { canonical: '/' },
+};
 
 export default function HomePage() {
   const tel = telHref(site.phone);

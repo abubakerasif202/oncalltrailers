@@ -1,7 +1,6 @@
 // The three-trailer fleet: one definition drives the home page cards, the trailer pages, the comparison table,
 // the sitemap and per-page metadata. Only facts the owner has published appear here (see listing.ts and
-// motorcycleListing.ts). The car trailer has no published listing, rate or specification, so it carries none:
-// it is enquiry-only and stays out of search until `verified` is set to true.
+// motorcycleListing.ts and carListing.ts).
 import { features as cageFeatures, LISTING_NAME, LISTING_URL, rates as cageRates, specTable as cageSpecs, type RateTier } from '@/data/listing';
 import { fleetImages, type ImageSet } from '@/data/fleetImages';
 import {
@@ -12,6 +11,7 @@ import {
   motorcycleSpecTable,
   motorcycleUses,
 } from '@/data/motorcycleListing';
+import { CAR_LISTING_NAME, CAR_LISTING_URL, carFeatures, carRates, carSpecTable, carUses } from '@/data/carListing';
 
 export type TrailerSlug = 'tandem-cage-trailer' | 'motorcycle-trailer' | 'car-trailer';
 
@@ -64,12 +64,6 @@ export interface FleetTrailer {
   compare: { type: string; use: string; size: string | null; payload: string | null; atm: string | null; rate: string | null; booking: string };
 }
 
-const GENERIC_TOWING = [
-  'Check your vehicle’s rated towing capacity and towbar rating against the trailer’s weight before you book.',
-  'Plug in the trailer’s lead and check brake lights, indicators and tail lights before you move off.',
-  'Tie down your load, keep heavier items towards the front and allow longer braking distances.',
-] as const;
-
 const PICKUP_HOURS = '5:00 AM to 11:30 PM, Monday to Sunday';
 
 export const fleet: readonly FleetTrailer[] = [
@@ -82,9 +76,9 @@ export const fleet: readonly FleetTrailer[] = [
     intro:
       'A galvanised tandem cage trailer for house and unit moves, green waste and tip runs, building supplies and storage runs. The listed 12x6 has a 2,000 kg ATM and a 1,330 kg payload.',
     seo: {
-      title: 'Cage Trailer Hire Sydney',
+      title: 'Cage & Box Trailer Hire Sydney',
       description:
-        'Tandem cage trailer hire in Sydney. The listed 12x6 has a 2,000 kg ATM and 1,330 kg payload, $83.86 per day for a short hire. Pickup in Haberfield.',
+        '12x6 tandem cage box trailer hire in Sydney for furniture, house moves and tip runs. 2,000 kg ATM, 1,330 kg payload, $83.86 per day for a short hire. Pickup in Haberfield.',
     },
     verified: true,
     booking: { kind: 'listing', url: LISTING_URL, listingName: LISTING_NAME },
@@ -143,7 +137,7 @@ export const fleet: readonly FleetTrailer[] = [
     seo: {
       title: 'Motorcycle Trailer Hire Sydney',
       description:
-        'Motorcycle trailer hire in Sydney. Steel frame, included folding loading ramp and multiple tie-down points. $38.34 per day for a short hire.',
+        'Motorcycle and motorbike trailer hire in Sydney. Steel frame, folding loading ramp and multiple tie-down points. $38.34 per day for a short hire. Pickup in Haberfield.',
     },
     verified: true,
     booking: { kind: 'listing', url: MOTORCYCLE_LISTING_URL, listingName: MOTORCYCLE_LISTING_NAME },
@@ -161,7 +155,7 @@ export const fleet: readonly FleetTrailer[] = [
       'It has a 7-pin flat connector. Check your vehicle has a matching socket.',
       'Not sure about suitability? Call us before you book.',
     ],
-    pickup: 'Shown on the trailer’s listing',
+    pickup: 'Haberfield, NSW',
     cutout: fleetImages.motorcycleCutout,
     cutoutAlt: 'Illustrative 3D render of a galvanised motorcycle trailer with three bike cradles on a steel frame',
     views: [
@@ -194,24 +188,33 @@ export const fleet: readonly FleetTrailer[] = [
   {
     slug: 'car-trailer',
     number: '03',
-    name: 'Car Trailer',
+    name: 'Car Carrier Trailer',
     category: 'Car trailer',
-    summary: 'Designed for vehicle transport.',
+    summary: 'A 2026 tandem car carrier with an electric winch and tilt.',
     intro:
-      'A car trailer for transporting vehicles. Its size, payload, towing requirements, hire rate and booking route have not been confirmed yet, so please enquire before planning a hire.',
+      'A 2026 16x6.6 tandem car carrier for transporting a vehicle or large machinery. It has a 12,000 lb electric winch, loading ramps, a tilt function for low-clearance vehicles, electric brakes, straps and a toolbox.',
     seo: {
       title: 'Car Trailer Hire Sydney',
-      description: 'Enquire about car trailer hire in Sydney with On Call Trailers. Details and booking are confirmed on enquiry.',
+      description:
+        'Car trailer hire in Sydney: a 2026 16x6.6 tandem car carrier with a 12,000 lb winch, tilt and electric brakes. 2,440 kg payload, $107.82 per day. Pickup in Haberfield.',
     },
-    verified: false,
-    booking: { kind: 'enquiry' },
-    rates: null,
-    keySpecs: [],
-    specs: null,
-    features: [],
-    goodFor: ['Transporting a vehicle'],
-    towing: [...GENERIC_TOWING, 'The trailer’s weight and towing requirements are confirmed when you enquire.'],
-    pickup: 'Confirmed on enquiry',
+    verified: true,
+    booking: { kind: 'listing', url: CAR_LISTING_URL, listingName: CAR_LISTING_NAME },
+    rates: carRates,
+    keySpecs: [
+      ['Size', '16\' x 6\'6"'],
+      ['Payload', '2,440 kg'],
+      ['ATM', '3,500 kg'],
+    ],
+    specs: carSpecTable,
+    features: carFeatures,
+    goodFor: carUses,
+    towing: [
+      'The listed ATM is 3,500 kg with a 1,060 kg tare. Confirm your vehicle’s towing capacity and towbar rating cover the trailer and the vehicle on it.',
+      'It has electric brakes and a portable Elecbrakes controller: the listing asks you to download the Elecbrakes app before pickup.',
+      'It has a 7-pin flat connector. Check your vehicle has a matching socket, or call us before you book.',
+    ],
+    pickup: 'Haberfield, NSW',
     cutout: fleetImages.carCutout,
     cutoutAlt: 'Illustrative 3D render of a galvanised car trailer with a flat loading deck',
     views: [
@@ -233,12 +236,12 @@ export const fleet: readonly FleetTrailer[] = [
     ],
     compare: {
       type: 'Car trailer',
-      use: 'Vehicle transport',
-      size: null,
-      payload: null,
-      atm: null,
-      rate: null,
-      booking: 'Enquire first',
+      use: 'Vehicles and large machinery',
+      size: '16\' x 6\'6" (4.8 m x 1.95 m)',
+      payload: '2,440 kg',
+      atm: '3,500 kg',
+      rate: '$107.82 total per day (short hire)',
+      booking: 'Book on Local Trailer Hire',
     },
   },
 ];
